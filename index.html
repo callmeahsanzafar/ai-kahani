@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI کہانی — بچوں کے لیے اردو کہانیاں</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --purple:#6d28d9;--purple2:#7c3aed;--purple-light:#ede9fe;--amber:#b45309;--amber-light:#fef3c7;
+    --green:#15803d;--green-light:#dcfce7;--ink:#292524;--muted:#78716c;--line:#e7e5e4;
+    --bg:#fdfaff;--card:#ffffff;--radius:16px;
+  }
+  body{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:2.1}
+  header{background:linear-gradient(135deg,#4c1d95,#6d28d9 55%,#9333ea);color:#fff;padding:28px 18px 24px;text-align:center}
+  header .logo{font-size:2.6rem;line-height:1.2}
+  header h1{font-size:2rem;margin:4px 0 2px}
+  header .tag{opacity:.94;font-size:1.02rem}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 14px 48px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card h2{font-size:1.15rem;margin-bottom:4px;color:var(--purple)}
+  .card .sub{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  .pick-label{font-weight:800;color:var(--purple);margin:10px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer;
+    font-family:inherit;font-size:1rem;line-height:1.9}
+  .chip:hover{border-color:var(--purple2);background:var(--purple-light)}
+  .chip.selected{background:var(--purple);border-color:var(--purple);color:#fff;font-weight:800}
+  .btn{display:inline-block;border:none;cursor:pointer;font-size:1rem;font-weight:800;padding:12px 22px;
+    border-radius:12px;transition:opacity .15s;font-family:inherit;line-height:1.9}
+  .btn:hover{opacity:.88}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-purple{background:var(--purple2);color:#fff}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-outline{background:#fff;color:var(--purple);border:1.5px solid var(--purple2)}
+  .btn-sm{padding:8px 16px;font-size:.92rem;border-radius:10px}
+  .story-card{display:none}
+  .story-card.show{display:block}
+  .story-title{text-align:center;font-size:1.55rem;color:var(--purple);margin-bottom:2px}
+  .story-meta{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .story-body{font-size:1.18rem;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:20px 22px}
+  .story-body p{margin-bottom:10px}
+  .story-body .sent{border-radius:6px;padding:0 2px;transition:background .2s}
+  .story-body .sent.reading{background:#fde68a}
+  .moral{background:var(--green-light);border:1px solid #86efac;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:1.05rem}
+  .moral b{color:var(--green)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .voice-note{font-size:.9rem;color:var(--muted);margin-top:10px}
+  .voice-note.warn{color:var(--amber)}
+  .q-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .q-item .q{font-weight:700;font-size:1.05rem}
+  .q-item .a{display:none;margin-top:8px;background:var(--green-light);border-radius:10px;padding:8px 14px}
+  .q-item .a.show{display:block}
+  .q-item .a b{color:var(--green)}
+  .demo-note{background:var(--amber-light);border:1px solid #fcd34d;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:.95rem}
+  .demo-note b{color:var(--amber)}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:10px 14px 34px}
+  @media print{
+    header,.pick-card,.controls,.voice-note,.demo-note,footer{display:none}
+    .card{box-shadow:none;border:none}
+    .q-item .a{display:block}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📖✨</div>
+  <h1>AI کہانی</h1>
+  <div class="tag">بچوں کے لیے ہر بار نئی اردو کہانی — پڑھیں یا سن کر لطف اٹھائیں</div>
+</header>
+
+<div class="wrap">
+
+  <div class="demo-note">
+    <b>نوٹ:</b> یہ ڈیمو ہے۔ کہانیاں تیار شدہ جملوں کو مختلف ترتیب سے جوڑ کر بنتی ہیں، اس لیے ہر بار کچھ نہ کچھ نیا آتا ہے — مگر یہ انسان کی لکھی کہانی کا بدل نہیں۔ آواز سے پڑھنا آپ کے آلے (device) کی اردو آواز پر منحصر ہے؛ اگر اردو آواز موجود نہ ہو تو ایپ بتا دے گی۔
+  </div>
+
+  <section class="card pick-card">
+    <h2>کہانی بنائیں</h2>
+    <p class="sub">موضوع اور عمر منتخب کریں، پھر بٹن دبائیں۔ ہر بار نئی کہانی بنے گی!</p>
+
+    <div class="pick-label">۱۔ موضوع چنیں</div>
+    <div class="chips" id="topicChips" role="group" aria-label="موضوع"></div>
+
+    <div class="pick-label">۲۔ بچے کی عمر چنیں</div>
+    <div class="chips" id="ageChips" role="group" aria-label="عمر"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-purple" id="makeBtn">✨ کہانی بناؤ</button>
+    </div>
+  </section>
+
+  <section class="card story-card" id="storyCard" aria-live="polite">
+    <div class="story-title" id="storyTitle"></div>
+    <div class="story-meta" id="storyMeta"></div>
+    <div class="story-body" id="storyBody"></div>
+    <div class="moral" id="storyMoral"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-green" id="readBtn">🔊 کہانی سناؤ</button>
+      <button type="button" class="btn btn-outline btn-sm" id="pauseBtn" disabled>⏸️ روکو</button>
+      <button type="button" class="btn btn-outline btn-sm" id="stopBtn" disabled>⏹️ بند کرو</button>
+      <button type="button" class="btn btn-purple btn-sm" id="againBtn">🔁 نئی کہانی</button>
+      <button type="button" class="btn btn-outline btn-sm" id="printBtn">🖨️ پرنٹ</button>
+    </div>
+    <div class="voice-note" id="voiceNote"></div>
+  </section>
+
+  <section class="card story-card" id="quizCard">
+    <h2>🧠 سمجھ بوجھ کے سوالات</h2>
+    <p class="sub">کہانی پڑھنے/سننے کے بعد بچے سے یہ سوالات پوچھیں۔ جواب دیکھنے کے لیے بٹن دبائیں۔</p>
+    <div id="quizList"></div>
+    <button type="button" class="btn btn-outline btn-sm" id="toggleAnswersBtn">👁️ سارے جواب دکھاؤ</button>
+  </section>
+
+</div>
+<footer>AI کہانی — ڈیمو۔ کہانیاں خودکار طور پر جملوں کے امتزاج سے بنتی ہیں؛ والدین/استاد ساتھ بیٹھ کر پڑھیں تو مزہ دوبالا ہو جاتا ہے۔</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ------------------------------------------------------------------
+  // Story engine: template + combinatorial generation.
+  // Each topic provides pools of heroes, places, problems, attempts,
+  // helpers, solutions and morals. A story is assembled by picking one
+  // item from each pool, so combinations run into the thousands and
+  // every generation differs. Age group controls length/complexity:
+  //   chhota (3-5): short, simple, repetition-friendly
+  //   darmiyana (6-8): medium, with dialogue
+  //   bara (9-12): longer, extra paragraph + reflection
+  // ------------------------------------------------------------------
+
+  var AGES = [
+    { id: "chhota", label: "۳ سے ۵ سال", note: "چھوٹی اور آسان کہانی" },
+    { id: "darmiyana", label: "۶ سے ۸ سال", note: "درمیانی کہانی، مکالموں کے ساتھ" },
+    { id: "bara", label: "۹ سے ۱۲ سال", note: "لمبی کہانی، سوچنے والے سوالات کے ساتھ" }
+  ];
+
+  var TOPICS = [
+    {
+      id: "janwar", label: "🐰 جانور", titleWord: "جانوروں کی کہانی",
+      heroes: [
+        { name: "چھوٹا خرگوش گولو", short: "گولو" },
+        { name: "ننھی چڑیا چنکی", short: "چنکی" },
+        { name: "پیارا بلی کا بچہ منو", short: "منو" },
+        { name: "چھوٹا کچھوا کاکا", short: "کاکا" },
+        { name: "شرارتی بندر مٹھو", short: "مٹھو" }
+      ],
+      places: ["ہرے بھرے جنگل", "ندی کنارے والے باغ", "اونچے پہاڑ کے دامن", "پھولوں سے بھرے میدان"],
+      problems: [
+        "ایک دن تیز بارش آئی اور اس کا چھوٹا سا گھر پانی سے بھر گیا",
+        "ایک صبح اسے بہت بھوک لگی، مگر کھانا کہیں نظر نہ آیا",
+        "راستے میں ایک بڑی ندی آ گئی اور پل ٹوٹا ہوا تھا",
+        "اس کا سب سے پیارا کھلونا گھنی جھاڑیوں میں کہیں گم ہو گیا"
+      ],
+      attempts: [
+        "اس نے اکیلے کوشش کی، مگر کام نہ بنا",
+        "وہ ادھر ادھر بھاگا، مگر مسئلہ وہیں کا وہیں رہا",
+        "اس نے زور لگایا، مگر تھک کر بیٹھ گیا"
+      ],
+      helpers: ["دانا بوڑھا الو", "مہربان ہاتھی دادا", "تیز اڑنے والی تتلی", "بوڑھی کچھوی دادی"],
+      solutions: [
+        "سب دوستوں نے مل کر مدد کی اور مسئلہ حل ہو گیا",
+        "اس نے صبر سے سوچا، نیا راستہ ڈھونڈا اور کامیاب ہو گیا",
+        "اس نے ہمت نہ ہاری اور آہستہ آہستہ کام مکمل کر لیا"
+      ],
+      morals: [
+        "مشکل میں گھبرانا نہیں چاہیے، سوچ کر اور مل جل کر ہر مسئلہ حل ہو جاتا ہے۔",
+        "صبر اور ہمت سے چھوٹا سا جانور بھی بڑا کام کر سکتا ہے۔",
+        "دوستوں کی مدد لینا کمزوری نہیں، عقل مندی ہے۔"
+      ]
+    },
+    {
+      id: "dosti", label: "🤝 دوستی", titleWord: "دوستی کی کہانی",
+      heroes: [
+        { name: "علی اور اس کا دوست حسن", short: "علی" },
+        { name: "فاطمہ اور اس کی سہیلی زینب", short: "فاطمہ" },
+        { name: "بلال اور اس کا پڑوسی عمر", short: "بلال" },
+        { name: "مریم اور اس کی ہم جماعت حرا", short: "مریم" }
+      ],
+      places: ["اسکول کے صحن", "محلے کے پارک", "گاؤں کی گلی", "کتابوں والی لائبریری"],
+      problems: [
+        "ایک چھوٹی سی غلط فہمی سے دونوں دوست ناراض ہو گئے",
+        "ایک دوست کا پسندیدہ کھلونا ٹوٹ گیا اور وہ رونے لگا",
+        "امتحان قریب تھا اور ایک دوست کو سبق سمجھ نہیں آ رہا تھا",
+        "کھیل کے دوران ایک دوست گر کر زخمی ہو گیا"
+      ],
+      attempts: [
+        "پہلے دونوں چپ رہے، مگر دل کا بوجھ بڑھتا گیا",
+        "اس نے اکیلے مسئلہ حل کرنے کی کوشش کی، مگر بات نہ بنی",
+        "وہ ناراض ہو کر گھر چلا گیا، مگر ساری رات نیند نہ آئی"
+      ],
+      helpers: ["مہربان استاد صاحب", "پیاری دادی جان", "سمجھ دار بڑی بہن", "محلے کے چچا رحیم"],
+      solutions: [
+        "اس نے آگے بڑھ کر معافی مانگی اور دونوں پھر سے بہترین دوست بن گئے",
+        "دونوں نے مل کر مسئلہ حل کیا اور خوشی سے گلے ملے",
+        "اس نے اپنے دوست کی مدد کی اور دوستی پہلے سے مضبوط ہو گئی"
+      ],
+      morals: [
+        "سچا دوست وہی ہے جو مشکل وقت میں ساتھ دے۔",
+        "معافی مانگنے سے کوئی چھوٹا نہیں ہوتا، دوستی بڑی ہو جاتی ہے۔",
+        "دوستی میں انا نہیں، محبت کام آتی ہے۔"
+      ]
+    },
+    {
+      id: "mehnat", label: "💪 محنت", titleWord: "محنت کی کہانی",
+      heroes: [
+        { name: "چھوٹا کسان احمد", short: "احمد" },
+        { name: "محنتی لڑکی سارہ", short: "سارہ" },
+        { name: "ننھا کاریگر یوسف", short: "یوسف" },
+        { name: "طالب علم حمزہ", short: "حمزہ" }
+      ],
+      places: ["چھوٹے سے گاؤں", "شہر کے پرانے محلے", "دریا کنارے والے کھیت", "پہاڑی بستی"],
+      problems: [
+        "اس کا خواب تھا کہ وہ ایک دن بڑا آدمی بنے، مگر وسائل بہت کم تھے",
+        "فصل خراب ہو گئی اور گھر میں کھانے کی کمی ہو گئی",
+        "وہ بار بار امتحان میں کم نمبر لاتا تھا اور دل برداشتہ ہو گیا تھا",
+        "اس کی چھوٹی سی دکان پر گاہک آنا بند ہو گئے تھے"
+      ],
+      attempts: [
+        "پہلی کوشش ناکام ہوئی، مگر اس نے ہار نہ مانی",
+        "لوگوں نے مذاق اڑایا، مگر وہ اپنے کام میں لگا رہا",
+        "تھکن بہت ہوئی، مگر وہ روز تھوڑا تھوڑا آگے بڑھتا رہا"
+      ],
+      helpers: ["بوڑھے استاد جی", "اس کی محنتی ماں", "تجربہ کار چچا کریم", "اسکول کی ہیڈ مسٹریس صاحبہ"],
+      solutions: [
+        "مہینوں کی محنت رنگ لائی اور اس کا خواب پورا ہو گیا",
+        "آہستہ آہستہ کام چل نکلا اور گھر میں خوشحالی آ گئی",
+        "اس کی لگن دیکھ کر سب حیران رہ گئے اور وہ کامیاب ہو گیا"
+      ],
+      morals: [
+        "محنت کبھی رائیگاں نہیں جاتی، صبر کے ساتھ کی گئی کوشش ضرور رنگ لاتی ہے۔",
+        "ناکامی سے ڈرنا نہیں چاہیے، ہر ناکامی کامیابی کی ایک سیڑھی ہے۔",
+        "جو روز تھوڑا تھوڑا آگے بڑھتا ہے، وہ ایک دن منزل پا لیتا ہے۔"
+      ]
+    },
+    {
+      id: "sachai", label: "🌟 سچائی", titleWord: "سچائی کی کہانی",
+      heroes: [
+        { name: "سچا لڑکا عثمان", short: "عثمان" },
+        { name: "ایمان دار لڑکی آمنہ", short: "آمنہ" },
+        { name: "چھوٹا دکاندار طلحہ", short: "طلحہ" },
+        { name: "طالبہ خدیجہ", short: "خدیجہ" }
+      ],
+      places: ["بازار کی گلی", "اسکول کے کمرے", "محلے کی مسجد کے صحن", "گاؤں کے چوک"],
+      problems: [
+        "اسے راستے میں کسی کا گرا ہوا بٹوا ملا جس میں بہت سے پیسے تھے",
+        "غلطی اس سے ہوئی تھی، مگر الزام کسی اور پر آ رہا تھا",
+        "دکاندار نے غلطی سے زیادہ پیسے واپس کر دیے",
+        "امتحان میں نقل کا موقع تھا اور کوئی دیکھ بھی نہیں رہا تھا"
+      ],
+      attempts: [
+        "دل میں خیال آیا کہ چپ رہ جائے، مگر ضمیر نے روکا",
+        "دوستوں نے کہا کہ کوئی نہیں دیکھ رہا، مگر اس کا دل نہ مانا",
+        "ایک لمحے کو وہ ہچکچایا، پھر اس نے سچ کا ساتھ دینے کا فیصلہ کیا"
+      ],
+      helpers: ["اس کے والد صاحب", "مہربان استانی صاحبہ", "بوڑھے امام صاحب", "اس کی دادی جان"],
+      solutions: [
+        "اس نے سچ بتا دیا اور سب نے اس کی ایمان داری کی تعریف کی",
+        "اصل مالک مل گیا اور اس نے شکریہ ادا کرتے ہوئے دعائیں دیں",
+        "سچ سامنے آیا تو سب کا اعتماد اس پر اور بڑھ گیا"
+      ],
+      morals: [
+        "سچ بولنے والا ہمیشہ سرخرو ہوتا ہے، جھوٹ وقتی فائدہ دیتا ہے مگر عزت چھین لیتا ہے۔",
+        "ایمان داری سب سے بڑی دولت ہے۔",
+        "کوئی دیکھے یا نہ دیکھے، اللہ سب دیکھ رہا ہے — اس لیے ہمیشہ سچ کا ساتھ دو۔"
+      ]
+    },
+    {
+      id: "madad", label: "❤️ مدد کرنا", titleWord: "مدد کی کہانی",
+      heroes: [
+        { name: "مہربان لڑکا اسد", short: "اسد" },
+        { name: "نرم دل لڑکی نور", short: "نور" },
+        { name: "چھوٹا رضا کار سلمان", short: "سلمان" },
+        { name: "طالبہ اقرا", short: "اقرا" }
+      ],
+      places: ["بارش والے دن کی گلی", "اسکول کے راستے", "محلے کے بازار", "بس اسٹاپ کے قریب"],
+      problems: [
+        "ایک بوڑھی اماں بھاری تھیلا اٹھائے آہستہ آہستہ چل رہی تھیں",
+        "ایک چھوٹا بچہ راستہ بھول کر رونے لگا تھا",
+        "پڑوسی کے گھر میں کھانا ختم ہو گیا تھا اور وہ شرما رہے تھے",
+        "ایک زخمی پرندہ زمین پر پڑا تڑپ رہا تھا"
+      ],
+      attempts: [
+        "لوگ گزرتے رہے، مگر کوئی نہ رکا",
+        "پہلے اسے سمجھ نہ آیا کہ کیا کرے، پھر اس نے ہمت کی",
+        "وقت کم تھا، مگر اس نے سوچا کہ مدد سب سے پہلے ہے"
+      ],
+      helpers: ["اس کی بڑی بہن", "محلے کے چوکیدار بابا", "اسکول کے استاد صاحب", "اس کے والد صاحب"],
+      solutions: [
+        "اس کی چھوٹی سی مدد سے بڑی مشکل آسان ہو گئی اور سب کے چہرے کھل اٹھے",
+        "مدد پا کر وہ بہت خوش ہوئے اور دل سے دعا دی",
+        "دیکھا دیکھی اور لوگ بھی مدد کو آ گئے اور کام ہو گیا"
+      ],
+      morals: [
+        "دوسروں کی مدد کرنے سے دل کو جو سکون ملتا ہے، وہ کسی اور چیز میں نہیں۔",
+        "چھوٹی سی نیکی بھی کسی کے لیے بہت بڑی ہو سکتی ہے۔",
+        "اچھا انسان وہی ہے جو دوسروں کے کام آئے۔"
+      ]
+    },
+    {
+      id: "safai", label: "🧹 صفائی", titleWord: "صفائی کی کہانی",
+      heroes: [
+        { name: "چھوٹی لڑکی زہرہ", short: "زہرہ" },
+        { name: "شرارتی لڑکا فارس", short: "فارس" },
+        { name: "طالب علم دانیال", short: "دانیال" },
+        { name: "ننھی بچی حفصہ", short: "حفصہ" }
+      ],
+      places: ["اسکول کے صحن", "محلے کے پارک", "گھر کے آنگن", "گاؤں کی گلی"],
+      problems: [
+        "ہر طرف کچرا پھیلا ہوا تھا اور بدبو آ رہی تھی",
+        "کھیل کے بعد سارا سامان بکھرا پڑا تھا",
+        "پانی کی ٹونٹی کھلی رہ گئی اور پانی ضائع ہو رہا تھا",
+        "دیواروں پر لکھائی سے ساری جگہ گندی لگ رہی تھی"
+      ],
+      attempts: [
+        "پہلے سب نے کہا کہ یہ ہمارا کام نہیں، مگر گندگی بڑھتی گئی",
+        "اکیلے صفائی شروع کی تو کام بہت زیادہ لگا",
+        "کچھ بچے ہنسنے لگے، مگر وہ اپنے کام میں لگا رہا"
+      ],
+      helpers: ["صفائی کرنے والے بابا جی", "اسکول کی استانی صاحبہ", "اس کی امی جان", "محلے کی خالہ رضیہ"],
+      solutions: [
+        "سب بچے مل گئے اور تھوڑی دیر میں ساری جگہ چمک اٹھی",
+        "صفائی کے بعد جگہ اتنی پیاری لگی کہ سب خوش ہو گئے",
+        "اس دن کے بعد سب نے وعدہ کیا کہ کچرا ہمیشہ ڈبے میں ڈالیں گے"
+      ],
+      morals: [
+        "صفائی نصف ایمان ہے — صاف جگہ پر دل بھی خوش رہتا ہے اور بیماری بھی دور رہتی ہے۔",
+        "اپنے آس پاس کی صفائی ہم سب کی ذمہ داری ہے۔",
+        "چھوٹی چھوٹی اچھی عادتیں بڑی تبدیلی لاتی ہیں۔"
+      ]
+    }
+  ];
+
+  var OPENERS = [
+    "بہت پرانے زمانے کی بات ہے، {place} میں {hero} رہتا تھا۔",
+    "ایک پیارے سے دن کی بات ہے۔ {place} میں {hero} رہتا تھا۔",
+    "سنو بچو! یہ کہانی ہے {hero} کی، جو {place} میں رہتا تھا۔"
+  ];
+  var DIALOGUES = [
+    "”میں ہار نہیں مانوں گا!“ اس نے خود سے کہا۔",
+    "”کوئی بات نہیں، کوشش کرنے سے سب ہو جاتا ہے۔“ وہ مسکرا کر بولا۔",
+    "”مجھے کچھ کرنا ہوگا۔“ اس نے دل میں سوچا۔"
+  ];
+  var REFLECTIONS = [
+    "اس دن {short} نے سیکھا کہ مشکل وقت ہی انسان کو مضبوط بناتا ہے۔",
+    "رات کو سوتے وقت {short} نے سوچا کہ اچھا کام کرنے کی خوشی سب سے بڑی خوشی ہے۔",
+    "اس واقعے کے بعد {short} پہلے سے زیادہ سمجھ دار اور مہربان ہو گیا۔"
+  ];
+  var CLOSERS = [
+    "اور پھر سب خوشی خوشی رہنے لگے۔ کہانی ختم، پیسہ ہضم!",
+    "اس کے بعد وہاں ہمیشہ خوشی اور سکون رہا۔ ختم شد!",
+    "اور یوں یہ پیاری سی کہانی اپنے انجام کو پہنچی۔"
+  ];
+
+  var selectedTopic = TOPICS[0].id;
+  var selectedAge = AGES[1].id;
+  var currentStory = null; // {title, sentences[], moral, questions[{q,a}], topicLabel, ageLabel}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function fill(tpl, hero, place) {
+    return tpl.replace("{hero}", hero.name).replace("{short}", hero.short).replace("{place}", place);
+  }
+
+  // ---------- Pickers ----------
+  function renderChips() {
+    $("topicChips").innerHTML = TOPICS.map(function (t) {
+      return '<button type="button" class="chip' + (t.id === selectedTopic ? " selected" : "") +
+        '" data-topic="' + t.id + '">' + esc(t.label) + "</button>";
+    }).join("");
+    $("ageChips").innerHTML = AGES.map(function (a) {
+      return '<button type="button" class="chip' + (a.id === selectedAge ? " selected" : "") +
+        '" data-age="' + a.id + '">' + esc(a.label) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("topicChips").querySelectorAll("[data-topic]"), function (b) {
+      b.addEventListener("click", function () { selectedTopic = b.getAttribute("data-topic"); renderChips(); });
+    });
+    Array.prototype.forEach.call($("ageChips").querySelectorAll("[data-age]"), function (b) {
+      b.addEventListener("click", function () { selectedAge = b.getAttribute("data-age"); renderChips(); });
+    });
+  }
+
+  // ---------- Story generation ----------
+  function generateStory() {
+    var topic = TOPICS.filter(function (t) { return t.id === selectedTopic; })[0];
+    var age = AGES.filter(function (a) { return a.id === selectedAge; })[0];
+    var hero = pick(topic.heroes);
+    var place = pick(topic.places);
+    var problem = pick(topic.problems);
+    var attempt = pick(topic.attempts);
+    var helper = pick(topic.helpers);
+    var solution = pick(topic.solutions);
+    var moral = pick(topic.morals);
+
+    var sentences = [];
+    sentences.push(fill(pick(OPENERS), hero, place));
+    sentences.push("وہ بہت اچھا اور پیارا تھا، اور سب اسے پسند کرتے تھے۔");
+    sentences.push("پھر ایک دن " + problem + "۔");
+
+    if (age.id === "chhota") {
+      sentences.push(hero.short + " نے کوشش کی۔ کوشش کی، کوشش کی!");
+      sentences.push("پھر " + helper + " آئے اور مدد کی۔");
+      sentences.push("اور دیکھو! " + solution + "۔");
+      sentences.push(hero.short + " بہت خوش ہوا۔ سب خوش ہوئے!");
+    } else if (age.id === "darmiyana") {
+      sentences.push(hero.short + " پریشان ہو گیا۔ " + attempt + "۔");
+      sentences.push(pick(DIALOGUES));
+      sentences.push("تبھی وہاں " + helper + " آئے۔ انہوں نے پیار سے سمجھایا اور مدد کی پیشکش کی۔");
+      sentences.push(hero.short + " نے نئی ہمت سے کوشش کی، اور " + solution + "۔");
+      sentences.push("سب کے چہروں پر مسکراہٹ آ گئی اور " + hero.short + " نے دل سے شکریہ ادا کیا۔");
+    } else {
+      sentences.push(hero.short + " کے لیے یہ بڑا مشکل وقت تھا۔ " + attempt + "۔");
+      sentences.push(pick(DIALOGUES) + " اس نے فیصلہ کیا کہ وہ صحیح راستہ نہیں چھوڑے گا، چاہے کتنی ہی دیر لگے۔");
+      sentences.push("اسی دوران " + helper + " سے ملاقات ہوئی، جنہوں نے اپنے تجربے سے رہنمائی کی اور حوصلہ بڑھایا۔");
+      sentences.push("اب " + hero.short + " نے منصوبہ بنایا، صبر سے کام لیا، اور آخرکار " + solution + "۔");
+      sentences.push(fill(pick(REFLECTIONS), hero, place));
+      sentences.push("آس پاس کے لوگ بھی اس سے سبق سیکھنے لگے، اور " + hero.short + " کی مثال سب کے لیے مشعلِ راہ بن گئی۔");
+    }
+    sentences.push(pick(CLOSERS));
+
+    var title = hero.short + " اور " + topic.titleWord.replace(" کی کہانی", "");
+    var questions = [
+      { q: "کہانی کا مرکزی کردار کون تھا؟", a: hero.name + "۔" },
+      { q: hero.short + " کو کس مشکل کا سامنا کرنا پڑا؟", a: "مشکل یہ تھی کہ " + problem + "۔" },
+      { q: "اس کہانی سے ہمیں کیا سبق ملتا ہے؟", a: moral }
+    ];
+
+    currentStory = {
+      title: title, sentences: sentences, moral: moral, questions: questions,
+      topicLabel: topic.label, ageLabel: age.label + " — " + age.note
+    };
+    renderStory();
+  }
+
+  function renderStory() {
+    stopReading();
+    var s = currentStory;
+    $("storyTitle").textContent = "📖 " + s.title;
+    $("storyMeta").textContent = "موضوع: " + s.topicLabel + " | عمر: " + s.ageLabel;
+    // Group sentences into paragraphs of ~3 for readability; each sentence
+    // is a span so read-aloud can highlight the current one.
+    var paras = [];
+    for (var i = 0; i < s.sentences.length; i += 3) {
+      var chunk = s.sentences.slice(i, i + 3).map(function (sent, j) {
+        return '<span class="sent" data-sent="' + (i + j) + '">' + esc(sent) + "</span>";
+      }).join(" ");
+      paras.push("<p>" + chunk + "</p>");
+    }
+    $("storyBody").innerHTML = paras.join("");
+    $("storyMoral").innerHTML = "<b>🌟 کہانی کا سبق:</b> " + esc(s.moral);
+    $("storyCard").className = "card story-card show";
+
+    $("quizList").innerHTML = s.questions.map(function (item, i) {
+      return '<div class="q-item">' +
+        '<div class="q">سوال ' + (i + 1) + ": " + esc(item.q) + "</div>" +
+        '<div class="a" id="ans-' + i + '"><b>جواب:</b> ' + esc(item.a) + "</div>" +
+        '<button type="button" class="btn btn-outline btn-sm" data-ans="' + i + '" style="margin-top:8px">جواب دکھاؤ / چھپاؤ</button>' +
+        "</div>";
+    }).join("");
+    $("quizCard").className = "card story-card show";
+    Array.prototype.forEach.call($("quizList").querySelectorAll("[data-ans]"), function (b) {
+      b.addEventListener("click", function () {
+        $("ans-" + b.getAttribute("data-ans")).classList.toggle("show");
+      });
+    });
+    updateVoiceNote();
+    $("storyCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("toggleAnswersBtn").addEventListener("click", function () {
+    var answers = $("quizList").querySelectorAll(".a");
+    var anyHidden = Array.prototype.some.call(answers, function (a) { return !a.classList.contains("show"); });
+    Array.prototype.forEach.call(answers, function (a) { a.classList.toggle("show", anyHidden); });
+    $("toggleAnswersBtn").textContent = anyHidden ? "🙈 سارے جواب چھپاؤ" : "👁️ سارے جواب دکھاؤ";
+  });
+
+  // ---------- Read aloud (speechSynthesis) ----------
+  // Honest limit: an Urdu voice depends on the device/browser. We look for
+  // a voice whose lang starts with "ur"; if none exists we say so plainly
+  // and still try with lang="ur-PK" (some devices handle it), but the
+  // pronunciation may be wrong — reading together is the fallback.
+  var reading = false;
+  var paused = false;
+  var utteranceIndex = 0;
+
+  function urduVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if (/^ur([-_]|$)/i.test(voices[i].lang)) return voices[i];
+    }
+    return null;
+  }
+
+  function updateVoiceNote() {
+    var note = $("voiceNote");
+    if (!("speechSynthesis" in window)) {
+      note.className = "voice-note warn";
+      note.textContent = "⚠️ اس براؤزر میں آواز سے پڑھنے کی سہولت موجود نہیں۔ کہانی خود پڑھ کر سنائیں — بچے کو یہ زیادہ پسند آئے گا!";
+      $("readBtn").disabled = true;
+      return;
+    }
+    var v = urduVoice();
+    if (v) {
+      note.className = "voice-note";
+      note.textContent = "🔊 اردو آواز دستیاب ہے: " + v.name;
+    } else {
+      note.className = "voice-note warn";
+      note.textContent = "⚠️ اس آلے پر اردو آواز نہیں ملی۔ ”کہانی سناؤ“ پھر بھی کوشش کرے گا، مگر تلفظ درست نہ ہو تو کہانی خود پڑھ کر سنائیں۔ (بعض فونز میں سیٹنگز سے اردو آواز شامل کی جا سکتی ہے۔)";
+    }
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = updateVoiceNote;
+  }
+
+  function setReadButtons() {
+    $("readBtn").disabled = reading;
+    $("pauseBtn").disabled = !reading;
+    $("stopBtn").disabled = !reading;
+    $("pauseBtn").textContent = paused ? "▶️ جاری رکھو" : "⏸️ روکو";
+  }
+
+  function highlight(idx) {
+    Array.prototype.forEach.call($("storyBody").querySelectorAll(".sent"), function (el) {
+      el.classList.toggle("reading", Number(el.getAttribute("data-sent")) === idx);
+    });
+  }
+
+  function speakNext() {
+    if (!reading || !currentStory) return;
+    var lines = currentStory.sentences.concat(["کہانی کا سبق: " + currentStory.moral]);
+    if (utteranceIndex >= lines.length) { stopReading(); return; }
+    highlight(utteranceIndex < currentStory.sentences.length ? utteranceIndex : -1);
+    var u = new SpeechSynthesisUtterance(lines[utteranceIndex]);
+    u.lang = "ur-PK";
+    var v = urduVoice();
+    if (v) u.voice = v;
+    u.rate = 0.92; // slightly slow for children
+    u.onend = function () { utteranceIndex++; speakNext(); };
+    u.onerror = function () { utteranceIndex++; speakNext(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function startReading() {
+    if (!currentStory || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    reading = true; paused = false; utteranceIndex = 0;
+    setReadButtons();
+    speakNext();
+  }
+  function stopReading() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    reading = false; paused = false; utteranceIndex = 0;
+    highlight(-1);
+    setReadButtons();
+  }
+
+  $("readBtn").addEventListener("click", startReading);
+  $("stopBtn").addEventListener("click", stopReading);
+  $("pauseBtn").addEventListener("click", function () {
+    if (!reading || !("speechSynthesis" in window)) return;
+    if (paused) { window.speechSynthesis.resume(); paused = false; }
+    else { window.speechSynthesis.pause(); paused = true; }
+    setReadButtons();
+  });
+
+  $("makeBtn").addEventListener("click", generateStory);
+  $("againBtn").addEventListener("click", generateStory);
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  renderChips();
+  updateVoiceNote();
+})();
+</script>
+</body>
+</html>
